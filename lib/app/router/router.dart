@@ -9,7 +9,7 @@ final _rootNavigationKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 final router = GoRouter(
   observers: [TalkerRouteObserver(talker)],
   debugLogDiagnostics: true,
-  initialLocation: '/home',
+  initialLocation: '/content/1',
   navigatorKey: _rootNavigationKey,
   routes: [
     GoRoute(
@@ -19,13 +19,12 @@ final router = GoRouter(
         child: const HomeScreen(),
       ),
     ),
-    // для следующей лабораторной работы
-    // GoRoute(
-    //   path: '/content/:id',
-    //   pageBuilder: (_, state) => MaterialPage(
-    //     key: state.pageKey,
-    //     child: ContentScreen(contentId: state.pathParameters['id']!),
-    //   ),
-    // ),
+    GoRoute(
+      path: '/content/:id',
+      pageBuilder: (_, state) => MaterialPage(
+        key: state.pageKey,
+        child: ContentScreen(contentId: state.pathParameters['id']!),
+      ),
+    ),
   ],
 );
